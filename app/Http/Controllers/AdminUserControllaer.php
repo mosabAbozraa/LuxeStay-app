@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\City;
+use App\Models\Governorate;
 use App\Models\Notification;
 use App\Models\RejectedUsers;
 use App\Models\User;
@@ -131,5 +133,24 @@ class AdminUserControllaer extends Controller
         }
 
         return redirect()->route('admin.users.pending');
+    }
+
+    // =============================== Add new city Method ==================================
+    public function add_new_city(Request $request){
+        $request->validate([
+            'name'=>'required|string|max:255',
+            'governorate'=>'required|exists:governorates,name'
+        ]);
+
+        $governorate = Governorate::where('name', $request->governorate)->first();
+        if(!$governorate){
+            return redirect()->back()->with('error', 'Governorate not found');
+        }
+
+        $city = City::create([
+            'name' => $request->name,
+            'governorate_id' => $governorate->id
+        ]);
+        return redirect()->back()->with('success', 'City added successfully');
     }
 }
