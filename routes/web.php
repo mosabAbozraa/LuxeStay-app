@@ -35,6 +35,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->group(function () {
     return view('admin.users.pending');
     })->middleware(['auth', 'admin'])->name('admin.users.approve');
 
+
+    Route::post('/add-new-city', [AdminUserControllaer::class, 'add_new_city'])
+        ->name('admin.add.new.city');
 });
 
 
