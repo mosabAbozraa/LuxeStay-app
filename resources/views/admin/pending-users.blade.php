@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard | User Management</title>
-    
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -95,7 +95,7 @@
 
         .search-icon {
             position: absolute;
-            left: 14px; 
+            left: 14px;
             right: auto;
             color: var(--text-muted);
             font-size: 14px;
@@ -112,7 +112,7 @@
             font-size: 14px;
             height: 100%;
             font-family: inherit;
-            text-align: left; 
+            text-align: left;
         }
 
         .search-input::placeholder {
@@ -148,7 +148,7 @@
 
         .select-arrow {
             position: absolute;
-            right: 14px; 
+            right: 14px;
             left: auto;
             top: 50%;
             transform: translateY(-50%);
@@ -196,10 +196,10 @@
         .user-card.status-approved .status-strip { background-color: var(--success); box-shadow: 0 0 10px var(--success); }
         .user-card.status-rejected .status-strip { background-color: var(--danger); }
         .user-card.status-pending .status-strip { background-color: var(--warning); }
-        
+
         .user-card.is-admin {
             border: 1px solid #6366f1;
-            background: linear-gradient(to bottom right, #252526, #1e1b4b); /* LTR Gradient Direction */
+            background: linear-gradient(to bottom right, #252526, #1e1b4b);
         }
         .user-card.is-admin .status-strip {
             background: var(--primary);
@@ -249,7 +249,7 @@
         .avatar {
             width: 60px;
             height: 60px;
-            border-radius: 18px; 
+            border-radius: 18px;
             object-fit: cover;
             background: #2d2d30;
             color: var(--primary);
@@ -277,7 +277,7 @@
             color: var(--text-muted);
             font-weight: 500;
         }
-        
+
         .role-tag.admin-tag { color: #818cf8; font-weight: 600; }
 
         .meta-list {
@@ -326,25 +326,25 @@
         .btn-success { background: #059669; color: white; }
         .btn-success:hover { background: #047857; }
 
-        .btn-danger-outline { 
-            background: transparent; 
-            border: 1px solid #7f1d1d; 
-            color: #f87171; 
+        .btn-danger-outline {
+            background: transparent;
+            border: 1px solid #7f1d1d;
+            color: #f87171;
         }
-        .btn-danger-outline:hover { 
-            background: rgba(239, 68, 68, 0.1); 
-            border-color: #ef4444; 
+        .btn-danger-outline:hover {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
         }
 
-        .btn-reject { 
-            background: transparent; 
-            border: 1px solid #52525b; 
-            color: var(--text-muted); 
+        .btn-reject {
+            background: transparent;
+            border: 1px solid #52525b;
+            color: var(--text-muted);
         }
-        .btn-reject:hover { 
-            background: rgba(210, 11, 11, 0.05); 
-            color: #db0b62ff; 
-            border-color: #d71717ff; 
+        .btn-reject:hover {
+            background: rgba(210, 11, 11, 0.05);
+            color: #db0b62ff;
+            border-color: #d71717ff;
         }
 
         .locked-badge {
@@ -368,51 +368,193 @@
             border: 2px dashed var(--border);
         }
 
+        /* --- NOTIFICATION ALERT STYLES (Improved & Auto-Hide Enabled) --- */
         .floating-alert {
             position: fixed;
             top: 20px;
-            right: 20px; 
+            right: 20px;
             left: auto;
             background: #27272a;
-            padding: 16px 24px;
-            border-left: 4px solid var(--success);
-            border-right: none;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            border-radius: 8px;
-            z-index: 100;
+            padding: 18px 24px;
+            border-left: 5px solid var(--success);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            border-radius: 10px;
+            z-index: 9999;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 15px;
             color: var(--text-main);
-            animation: slideIn 0.3s ease-out;
+            animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             border: 1px solid var(--border);
+            cursor: pointer;
+            transition: opacity 0.4s ease, transform 0.4s ease; /* For smooth fade out */
         }
-        
-        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+        /* Add hover effect so user knows they can click to dismiss */
+        .floating-alert:hover {
+            background: #2d2d30;
+        }
+
+        .floating-alert.error-alert {
+            border-left-color: var(--danger);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* --- NEW MODAL STYLES (Redesigned for Clarity) --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
+            display: none; justify-content: center; align-items: center;
+            z-index: 1000; backdrop-filter: blur(5px);
+        }
+        .modal-overlay.active { display: flex; }
+
+        .modal-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 480px; /* Slightly wider for cleaner form layout */
+            border: 1px solid var(--border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden; /* Clips the footer cleanly */
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255,255,255,0.02);
+        }
+        .modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+            color: var(--text-main);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        .btn-close {
+            background: #3f3f46;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 14px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .btn-close:hover {
+            color: var(--text-main);
+            background: var(--danger);
+        }
+
+        .modal-body { padding: 30px 24px; }
+
+        .form-group { margin-bottom: 24px; }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            background: #1e1e1e; /* Deeper contrast for input */
+            border: 1px solid #3f3f46;
+            border-radius: 10px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-soft);
+            background: #232325;
+        }
+        .form-control::placeholder {
+            color: #52525b;
+        }
+
+        .form-error {
+            color: var(--danger);
+            font-size: 13px;
+            margin-top: 8px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .modal-footer-custom {
+            padding: 20px 24px;
+            border-top: 1px solid var(--border);
+            background: #1e1e1e;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        /* Toolbar Action Button */
+        .btn-add-city {
+            background: var(--primary); color: white; border: none; padding: 0 20px;
+            height: 46px; border-radius: 12px; font-weight: 500; font-family: inherit;
+            cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s;
+        }
+        .btn-add-city:hover { background: #4f46e5; transform: translateY(-1px); box-shadow: 0 4px 12px var(--primary-soft); }
 
         @media (max-width: 640px) {
             .users-grid { grid-template-columns: 1fr; }
             .page-header { flex-direction: column; align-items: start; gap: 15px; }
             .actions-toolbar { width: 100%; flex-direction: column; align-items: stretch; }
             .search-input { width: 100%; }
+            .floating-alert { width: calc(100% - 40px); justify-content: flex-start; }
         }
     </style>
 </head>
 
 <body>
 
+    {{-- SUCCESS ALERT --}}
     @if(session('success'))
-        <div class="floating-alert">
-            <i class="fas fa-check-circle" style="color: var(--success); font-size: 20px;"></i>
+        <div class="floating-alert" onclick="this.remove()">
+            <i class="fas fa-check-circle" style="color: var(--success); font-size: 24px;"></i>
             <div>
-                <strong style="display:block; font-size:14px;">Success</strong>
-                <span style="color: var(--text-muted); font-size:13px;">{{ session('success') }}</span>
+                <strong style="display:block; font-size:15px; margin-bottom: 2px;">Success</strong>
+                <span style="color: var(--text-muted); font-size:14px;">{{ session('success') }}</span>
+            </div>
+        </div>
+    @endif
+
+    {{-- ERROR ALERT --}}
+    @if(session('error'))
+        <div class="floating-alert error-alert" onclick="this.remove()">
+            <i class="fas fa-exclamation-circle" style="color: var(--danger); font-size: 24px;"></i>
+            <div>
+                <strong style="display:block; font-size:15px; margin-bottom: 2px;">Error</strong>
+                <span style="color: var(--text-muted); font-size:14px;">{{ session('error') }}</span>
             </div>
         </div>
     @endif
 
     <div class="dashboard-container">
-        
+
         <div class="page-header">
             <div class="page-title">
                 <h1>User Management</h1>
@@ -420,12 +562,11 @@
             </div>
 
             <div class="actions-toolbar">
-                
                 <div class="input-group">
                     <i class="fas fa-search search-icon"></i>
-                    <input 
+                    <input
                         id="userSearch"
-                        type="text" 
+                        type="text"
                         class="search-input"
                         placeholder="Search for user..."
                         autocomplete="off"
@@ -443,18 +584,23 @@
                     <i class="fas fa-chevron-down select-arrow"></i>
                 </div>
 
+                {{-- Button to open Add City Modal --}}
+                <button type="button" class="btn-add-city" onclick="openCityModal()">
+                    <i class="fas fa-plus"></i> Add City
+                </button>
+
             </div>
         </div>
 
         <div class="users-grid">
-            
-            {{-- LOGIC PART 1: PENDING USERS (Keeping Logic of Code 2) --}}
+
+            {{-- PENDING USERS --}}
             @foreach($users->where('approval_status', 'pending') as $user)
                 <div class="user-card status-pending {{ $user->role === 'admin' ? 'is-admin' : '' }}"
                     data-name="{{ strtolower($user->first_name . ' ' . $user->last_name . ' ' . $user->phone) }}"
                     data-status="pending"
                     data-role="{{ $user->role }}">
-                    
+
                     <div class="status-strip"></div>
 
                     <div class="card-body">
@@ -498,7 +644,7 @@
                             @csrf
                             <button class="btn btn-reject">Reject</button>
                         </form>
-                        
+
                         <form method="POST" action="{{ route('admin.users.approve', $user->id) }}" style="flex:1">
                             @csrf
                             <button class="btn btn-success">Approve</button>
@@ -507,12 +653,13 @@
                 </div>
             @endforeach
 
+            {{-- APPROVED USERS --}}
             @foreach($users->where('approval_status', 'approved') as $user)
                 <div class="user-card status-approved {{ $user->role === 'admin' ? 'is-admin' : '' }}"
                     data-name="{{ strtolower($user->first_name . ' ' . $user->last_name . ' ' . $user->phone) }}"
                     data-status="approved"
                     data-role="{{ $user->role }}">
-                    
+
                     <div class="status-strip"></div>
 
                     <div class="card-body">
@@ -569,13 +716,13 @@
                 </div>
             @endforeach
 
-            {{-- LOGIC PART 3: REJECTED USERS (Specifically keeping $rejected_users logic from Code 2) --}}
+            {{-- REJECTED USERS --}}
             @foreach($rejected_users as $user)
                 <div class="user-card status-rejected {{ $user->role === 'admin' ? 'is-admin' : '' }}"
                     data-name="{{ strtolower($user->first_name . ' ' . $user->last_name . ' ' . $user->phone) }}"
                     data-status="rejected"
                     data-role="{{ $user->role }}">
-                    
+
                     <div class="status-strip"></div>
 
                     <div class="card-body">
@@ -643,6 +790,44 @@
         </div>
     </div>
 
+    {{-- ADD NEW CITY MODAL (Redesigned) --}}
+    <div class="modal-overlay" id="addCityModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Add New City</h2>
+                <button type="button" class="btn-close" onclick="closeCityModal()"><i class="fas fa-times"></i></button>
+            </div>
+
+            <form action="{{ route('admin.add.new.city') }}" method="POST">
+                @csrf
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label" for="governorate">Governorate Name</label>
+                        <input type="text" id="governorate" name="governorate" class="form-control" placeholder="e.g., Cairo" required value="{{ old('governorate') }}">
+                        @error('governorate')
+                            <span class="form-error"><i class="fas fa-info-circle"></i> {{ $message }}</span>
+                        @enderror
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="city_name">City Name</label>
+                        <input type="text" id="city_name" name="name" class="form-control" placeholder="e.g., Nasr City" required value="{{ old('name') }}">
+                        @error('name')
+                            <span class="form-error"><i class="fas fa-info-circle"></i> {{ $message }}</span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="modal-footer-custom">
+                    <button type="button" class="btn btn-reject" onclick="closeCityModal()" style="width: auto; padding: 10px 20px;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="width: auto; padding: 10px 24px;">
+                        <i class="fas fa-save"></i> Save City
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
 <script>
     const searchInput = document.getElementById('userSearch');
     const statusFilter = document.getElementById('statusFilter');
@@ -670,6 +855,37 @@
 
     searchInput.addEventListener('input', filterUsers);
     statusFilter.addEventListener('change', filterUsers);
+
+    // Modal Script Controls
+    function openCityModal() {
+        document.getElementById('addCityModal').classList.add('active');
+    }
+
+    function closeCityModal() {
+        document.getElementById('addCityModal').classList.remove('active');
+    }
+
+    // Auto-open modal if there are validation errors returning from the backend
+    @if($errors->any())
+        openCityModal();
+    @endif
+
+    // --- NEW: AUTO-DISMISS ALERTS SCRIPT ---
+    document.addEventListener("DOMContentLoaded", function() {
+        const alerts = document.querySelectorAll('.floating-alert');
+        alerts.forEach(function(alert) {
+            // Wait 4 seconds, then slide/fade it out
+            setTimeout(function() {
+                alert.style.transform = 'translateX(100%)';
+                alert.style.opacity = '0';
+
+                // Wait for the CSS transition to finish before removing it from DOM
+                setTimeout(function() {
+                    alert.remove();
+                }, 400); // 400ms matches the CSS transition time
+            }, 4000); // 4000ms = 4 seconds
+        });
+    });
 </script>
 
 </body>
